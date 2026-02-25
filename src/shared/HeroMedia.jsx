@@ -1,10 +1,12 @@
-export default function HeroMedia({ className, style }) {
+export default function HeroMedia({ className, style, alt = 'ISL — Integrated Security & Intelligent Monitoring' }) {
   return (
     <img
-      src="/assets/hero-animation.gif"
-      alt="ISL Technology Animation"
+      src="/assets/data-center.jpg"
+      alt={alt}
       className={className}
-      style={style}
+      style={{ objectFit: 'cover', ...style }}
+      loading="eager"
+      decoding="async"
       onError={(e) => {
         e.target.style.display = 'none'
         const fallback = document.createElement('div')

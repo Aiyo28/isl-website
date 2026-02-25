@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './style.css'
 import { LangProvider, useLang } from '../../shared/useLang'
 import { useCounter } from '../../shared/useCounter'
@@ -54,17 +54,113 @@ function KazakhstanMap({ className }) {
 }
 
 /* ============================================================
+   SVG ICON COMPONENTS
+   ============================================================ */
+function IconConsulting() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 4L28 10V22L16 28L4 22V10L16 4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M16 4V28" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" />
+      <path d="M4 10L28 22" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" />
+      <path d="M28 10L4 22" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.5" />
+      <circle cx="16" cy="16" r="3" fill="currentColor" />
+    </svg>
+  )
+}
+
+function IconEye() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M4 16C4 16 8 8 16 8C24 8 28 16 28 16C28 16 24 24 16 24C8 24 4 16 4 16Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="16" cy="16" r="4" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="16" cy="16" r="1.5" fill="currentColor" />
+      <path d="M16 4V8M16 24V28M28 16H24M8 16H4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.4" />
+    </svg>
+  )
+}
+
+function IconWave() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M2 16C4 12 6 8 8 10C10 12 12 20 14 20C16 20 18 12 20 10C22 8 24 12 26 16C27 18 28 19 30 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M2 22H30" stroke="currentColor" strokeWidth="1" strokeOpacity="0.3" strokeLinecap="round" />
+      <path d="M2 10H30" stroke="currentColor" strokeWidth="1" strokeOpacity="0.3" strokeLinecap="round" />
+      <circle cx="8" cy="10" r="2" fill="currentColor" fillOpacity="0.6" />
+      <circle cx="14" cy="20" r="2" fill="currentColor" fillOpacity="0.6" />
+      <circle cx="20" cy="10" r="2" fill="currentColor" fillOpacity="0.6" />
+      <circle cx="26" cy="16" r="2" fill="currentColor" fillOpacity="0.6" />
+    </svg>
+  )
+}
+
+function IconShield() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 4L28 8V16C28 22 22 27 16 29C10 27 4 22 4 16V8L16 4Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M11 16L14 19L21 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 4V29" stroke="currentColor" strokeWidth="1" strokeOpacity="0.2" />
+    </svg>
+  )
+}
+
+function IconFaceScan() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M4 10V6H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M28 10V6H24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 22V26H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M28 22V26H24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="14" r="2" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="20" cy="14" r="2" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M11 20C11 20 13 23 16 23C19 23 21 20 21 20" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M8 10C8 10 9 8 12 8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.5" />
+      <path d="M24 10C24 10 23 8 20 8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.5" />
+    </svg>
+  )
+}
+
+function IconDrone() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="3" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M16 13V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M16 19V24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M13 16H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M19 16H24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="24" cy="8" r="3" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="8" cy="24" r="3" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="24" cy="24" r="3" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M10 6L14 13" stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" />
+      <path d="M22 6L18 13" stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" />
+      <path d="M10 26L14 19" stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" />
+      <path d="M22 26L18 19" stroke="currentColor" strokeWidth="1" strokeOpacity="0.4" />
+    </svg>
+  )
+}
+
+/* ============================================================
    NAVBAR
    ============================================================ */
 function Navbar() {
   const { lang, toggle, t } = useLang()
   const [open, setOpen] = useState(false)
 
+  // Lock body scroll when the mobile drawer is open
+  useEffect(() => {
+    if (open) {
+      const prev = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => { document.body.style.overflow = prev }
+    }
+  }, [open])
+
   const navItems = [
-    { label: t.nav.services, href: '#services' },
-    { label: t.nav.about,    href: '#about' },
-    { label: t.nav.clients,  href: '#clients' },
-    { label: t.nav.contact,  href: '#contact' },
+    { label: t.nav.services,    href: '#services' },
+    { label: t.nav.industries,  href: '#industries' },
+    { label: t.nav.about,       href: '#about' },
+    { label: t.nav.clients,     href: '#clients' },
+    { label: t.nav.contact,     href: '#contact' },
   ]
 
   function handleNavClick(e, href) {
@@ -79,7 +175,7 @@ function Navbar() {
       <nav className="d2-nav" role="navigation" aria-label="Main navigation">
         <div className="d2-nav__logo">
           <a href="#top" onClick={(e) => handleNavClick(e, '#top')} aria-label="ISL home">
-            <Logo style={{ height: '36px', width: 'auto', filter: 'brightness(1.1)' }} />
+            <Logo style={{ height: '36px', width: 'auto' }} />
           </a>
         </div>
 
@@ -117,6 +213,13 @@ function Navbar() {
         </div>
       </nav>
 
+      {/* Full-screen scrim — tapping it closes the drawer */}
+      <div
+        className={`d2-menu-scrim${open ? ' open' : ''}`}
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+      />
+
       <nav
         id="d2-mobile-menu"
         className={`d2-mobile-menu${open ? ' open' : ''}`}
@@ -137,7 +240,6 @@ function Navbar() {
           className="d2-lang-toggle"
           onClick={() => { toggle(); setOpen(false) }}
           aria-label={`Switch to ${lang === 'en' ? 'Russian' : 'English'}`}
-          style={{ alignSelf: 'flex-start', marginTop: '0.5rem' }}
         >
           <span className={`d2-lang-toggle__option${lang === 'en' ? ' active' : ''}`}>EN</span>
           <span className={`d2-lang-toggle__option${lang === 'ru' ? ' active' : ''}`}>RU</span>
@@ -222,17 +324,19 @@ function ServiceCard({ icon, name, desc }) {
 }
 
 /* ============================================================
-   SERVICES SECTION
+   SERVICES SECTION — 6 cards, 3×2 grid with SVG icons
    ============================================================ */
 function Services() {
   const { t } = useLang()
   const headerRef = useScrollReveal()
 
   const services = [
-    { key: 'consulting', icon: '\u2B21', name: t.services.consulting.name, desc: t.services.consulting.desc },
-    { key: 'vision',     icon: '\u25C9', name: t.services.vision.name,     desc: t.services.vision.desc },
-    { key: 'monitoring', icon: '\u25C8', name: t.services.monitoring.name, desc: t.services.monitoring.desc },
-    { key: 'defense',    icon: '\u25C6', name: t.services.defense.name,    desc: t.services.defense.desc },
+    { key: 'consulting',      icon: <IconConsulting />, name: t.services.consulting.name,      desc: t.services.consulting.desc },
+    { key: 'vision',          icon: <IconEye />,        name: t.services.vision.name,          desc: t.services.vision.desc },
+    { key: 'monitoring',      icon: <IconWave />,       name: t.services.monitoring.name,      desc: t.services.monitoring.desc },
+    { key: 'defense',         icon: <IconShield />,     name: t.services.defense.name,         desc: t.services.defense.desc },
+    { key: 'faceRecognition', icon: <IconFaceScan />,   name: t.services.faceRecognition.name, desc: t.services.faceRecognition.desc },
+    { key: 'droneInspection', icon: <IconDrone />,      name: t.services.droneInspection.name, desc: t.services.droneInspection.desc },
   ]
 
   return (
@@ -298,6 +402,72 @@ function Metrics() {
               {i < t.metrics.items.length - 1 && (
                 <div className="d2-metrics-divider" aria-hidden="true" />
               )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================
+   INDUSTRIES SECTION
+   ============================================================ */
+const industryImages = {
+  0: '/assets/oil.jpeg',
+  1: '/assets/mining.jpeg',
+  2: '/assets/infustracture.jpeg',
+  3: '/assets/cctv.jpeg',
+}
+
+function IndustryCard({ item, index }) {
+  const ref = useScrollReveal({ threshold: 0.1 })
+  const imgSrc = industryImages[index]
+
+  return (
+    <article
+      className="d2-industry-card"
+      ref={ref}
+      style={{ transitionDelay: `${index * 80}ms` }}
+      aria-label={item.name}
+    >
+      <img
+        src={imgSrc}
+        alt={item.name}
+        className="d2-industry-card__img"
+        loading="lazy"
+      />
+      <div className="d2-industry-card__overlay" aria-hidden="true" />
+      <div className="d2-industry-card__content">
+        <h3 className="d2-industry-card__name">{item.name}</h3>
+        <p className="d2-industry-card__desc">{item.desc}</p>
+        <div className="d2-industry-card__tags" aria-label={`Tags: ${item.tags.join(', ')}`}>
+          {item.tags.map((tag, i) => (
+            <span key={i} className="d2-industry-tag">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Industries() {
+  const { t } = useLang()
+  const headerRef = useScrollReveal()
+
+  return (
+    <section id="industries" className="d2-section d2-industries" aria-labelledby="industries-title">
+      <div className="d2-container">
+        <header className="d2-section-header" ref={headerRef}>
+          <span className="d2-section-eyebrow">Sectors</span>
+          <h2 id="industries-title" className="d2-section-title">{t.industries.title}</h2>
+          <p className="d2-section-subtitle">{t.industries.subtitle}</p>
+        </header>
+
+        <div className="d2-industries-grid" role="list">
+          {t.industries.items.map((item, i) => (
+            <div key={i} role="listitem">
+              <IndustryCard item={item} index={i} />
             </div>
           ))}
         </div>
@@ -381,8 +551,14 @@ function About() {
             )}
           </div>
 
-          {/* Right: compliance badges */}
+          {/* Right: data center image + compliance badges */}
           <div className="d2-about__right" ref={rightRef}>
+            <img
+              src="/assets/data-center.jpg"
+              alt="ISL data center operations"
+              className="d2-about__dc-image"
+              loading="lazy"
+            />
             <div className="d2-about__compliance">
               <p className="d2-compliance-label">{t.about.compliance.title}</p>
               <div className="d2-compliance-cards">
@@ -395,6 +571,104 @@ function About() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================
+   CASE STUDIES SECTION
+   ============================================================ */
+const caseStudyImages = {
+  0: '/assets/infustracture.jpeg',
+  1: '/assets/oil-gas.jpeg',
+  2: '/assets/cctv.jpeg',
+}
+
+function CaseStudyCard({ item, index }) {
+  const ref = useScrollReveal({ threshold: 0.1 })
+
+  return (
+    <article
+      className="d2-case-card"
+      ref={ref}
+      style={{ transitionDelay: `${index * 100}ms` }}
+      aria-label={item.title}
+    >
+      <div className="d2-case-card__accent" aria-hidden="true" />
+      <div className="d2-case-card__thumb">
+        <img
+          src={caseStudyImages[index]}
+          alt={item.title}
+          className="d2-case-card__thumb-img"
+          loading="lazy"
+        />
+      </div>
+      <div className="d2-case-card__body">
+        <div className="d2-case-card__eyebrow">{item.client}</div>
+        <span className="d2-case-card__metric-badge" aria-label={`Key metric: ${item.metric}`}>
+          {item.metricValue}
+        </span>
+        <h3 className="d2-case-card__title">{item.title}</h3>
+        <p className="d2-case-card__desc">{item.desc}</p>
+        <div className="d2-case-card__metric-full">{item.metric}</div>
+      </div>
+    </article>
+  )
+}
+
+function CaseStudies() {
+  const { t } = useLang()
+  const headerRef = useScrollReveal()
+
+  return (
+    <section id="case-studies" className="d2-section d2-case-studies" aria-labelledby="case-studies-title">
+      <div className="d2-container">
+        <header className="d2-section-header" ref={headerRef}>
+          <span className="d2-section-eyebrow">Results</span>
+          <h2 id="case-studies-title" className="d2-section-title">{t.caseStudies.title}</h2>
+          <p className="d2-section-subtitle">{t.caseStudies.subtitle}</p>
+        </header>
+
+        <div className="d2-case-studies-grid" role="list">
+          {t.caseStudies.items.map((item, i) => (
+            <div key={i} role="listitem">
+              <CaseStudyCard item={item} index={i} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================
+   PARTNERS TICKER
+   ============================================================ */
+function Partners() {
+  const { t } = useLang()
+  const headerRef = useScrollReveal()
+
+  // Triple the logos array for a seamless infinite marquee loop
+  const logos = [...t.partners.logos, ...t.partners.logos, ...t.partners.logos]
+
+  return (
+    <section id="partners" className="d2-section d2-partners" aria-labelledby="partners-title">
+      <div className="d2-container">
+        <header className="d2-section-header" ref={headerRef}>
+          <span className="d2-section-eyebrow">Partners</span>
+          <h2 id="partners-title" className="d2-section-title">{t.partners.title}</h2>
+        </header>
+      </div>
+
+      <div className="d2-partners__track-wrap" aria-label={`Partners: ${t.partners.logos.join(', ')}`}>
+        <div className="d2-partners__fade-left" aria-hidden="true" />
+        <div className="d2-partners__fade-right" aria-hidden="true" />
+        <div className="d2-partners__track" aria-hidden="true">
+          {logos.map((name, i) => (
+            <span key={i} className="d2-partner-name">{name}</span>
+          ))}
         </div>
       </div>
     </section>
@@ -448,7 +722,7 @@ function Clients() {
    ============================================================ */
 function Contact() {
   const { t } = useLang()
-  const { formData, handleChange, handleSubmit, submitted } = useContactForm()
+  const { formData, handleChange, handleSubmit, submitted, sending, error } = useContactForm()
   const infoRef = useScrollReveal()
   const formRef = useScrollReveal({ threshold: 0.08 })
 
@@ -510,7 +784,10 @@ function Contact() {
                     <label htmlFor="d2-message" className="d2-form-label">{t.contact.form.message}</label>
                     <textarea id="d2-message" className="d2-form-textarea" name="message" value={formData.message} onChange={handleChange} placeholder={t.contact.form.message} required rows={5} />
                   </div>
-                  <button type="submit" className="d2-form-submit">{t.contact.form.submit}</button>
+                  <button type="submit" className="d2-form-submit" disabled={sending}>
+                    {sending ? '...' : t.contact.form.submit}
+                  </button>
+                  {error && <p className="d2-form-error">{error}</p>}
                 </form>
               )}
             </div>
@@ -528,10 +805,11 @@ function Footer() {
   const { t } = useLang()
 
   const navItems = [
-    { label: t.nav.services, href: '#services' },
-    { label: t.nav.about,    href: '#about' },
-    { label: t.nav.clients,  href: '#clients' },
-    { label: t.nav.contact,  href: '#contact' },
+    { label: t.nav.services,   href: '#services' },
+    { label: t.nav.industries, href: '#industries' },
+    { label: t.nav.about,      href: '#about' },
+    { label: t.nav.clients,    href: '#clients' },
+    { label: t.nav.contact,    href: '#contact' },
   ]
 
   function handleClick(e, href) {
@@ -545,7 +823,7 @@ function Footer() {
       <div className="d2-footer__inner">
         <div className="d2-footer__left">
           <div className="d2-footer__logo">
-            <Logo style={{ height: '28px', width: 'auto', opacity: 0.7, filter: 'brightness(1.2)' }} />
+            <Logo style={{ height: '28px', width: 'auto' }} />
           </div>
           <div>
             <p className="d2-footer__copyright">{t.footer.copyright}</p>
@@ -574,11 +852,14 @@ function Design2Inner() {
   return (
     <div className="design2">
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <Services />
         <Metrics />
+        <Industries />
         <About />
+        <CaseStudies />
+        <Partners />
         <Clients />
         <Contact />
       </main>

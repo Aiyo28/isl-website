@@ -52,6 +52,17 @@ function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    const root = document.documentElement
+    if (menuOpen) {
+      root.style.overflow = 'hidden'
+    } else {
+      root.style.overflow = ''
+    }
+    return () => { root.style.overflow = '' }
+  }, [menuOpen])
+
   const scrollTo = useCallback((id) => {
     const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -68,7 +79,6 @@ function Navbar() {
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
         >
           <Logo className="d3-nav__logo-img" />
-          <span className="d3-nav__logo-wordmark">ISL</span>
         </a>
 
         <ul className="d3-nav__links" role="list">
@@ -537,7 +547,7 @@ function Clients() {
 ───────────────────────────────────────── */
 function Contact() {
   const { t } = useLang()
-  const { formData, handleChange, handleSubmit, submitted } = useContactForm()
+  const { formData, handleChange, handleSubmit, submitted, sending, error } = useContactForm()
   const containerRef = useRef(null)
   useStaggerReveal(containerRef)
 
@@ -602,10 +612,11 @@ function Contact() {
                 <label htmlFor="d3-message" className="d3-contact__label">{t.contact.form.message}</label>
                 <textarea id="d3-message" name="message" className="d3-contact__input d3-contact__textarea" value={formData.message} onChange={handleChange} rows={5} required />
               </div>
-              <button className="d3-contact__submit" type="submit">
-                {t.contact.form.submit}
-                <span className="d3-contact__submit-arrow" aria-hidden="true">&rarr;</span>
+              <button className="d3-contact__submit" type="submit" disabled={sending}>
+                {sending ? '...' : t.contact.form.submit}
+                {!sending && <span className="d3-contact__submit-arrow" aria-hidden="true">&rarr;</span>}
               </button>
+              {error && <p className="d3-contact__error">{error}</p>}
             </form>
           )}
         </div>
@@ -626,7 +637,6 @@ function Footer() {
       <div className="d3-footer__inner">
         <div className="d3-footer__brand">
           <Logo className="d3-footer__logo" />
-          <span className="d3-footer__wordmark">ISL</span>
         </div>
 
         <div className="d3-footer__legal">
@@ -650,7 +660,7 @@ export default function Design3() {
     <LangProvider>
       <div className="design3">
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
           <Services />
           <Metrics />

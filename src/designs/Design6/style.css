@@ -1,0 +1,1912 @@
+/* ============================================================
+   DESIGN 6 — "DATA TERMINAL"
+   NTechLab v2 — Classified Intelligence Platform Aesthetic
+   All selectors scoped under .design6 with d6- prefix
+   ============================================================ */
+
+/* ----------------------------------------------------------------
+   GOOGLE FONTS IMPORT
+   ---------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* ----------------------------------------------------------------
+   DESIGN TOKENS (CSS CUSTOM PROPERTIES)
+   ---------------------------------------------------------------- */
+.design6 {
+  --d6-bg:          #080e11;
+  --d6-bg2:         #0c1317;
+  --d6-bg3:         #060a0c;
+  --d6-border:      #1a2830;
+  --d6-text:        #e0e6e8;
+  --d6-muted:       #5a7080;
+  --d6-accent:      #00c1ff;
+  --d6-accent-dim:  rgba(0, 193, 255, 0.03);
+  --d6-accent-glow: rgba(0, 193, 255, 0.12);
+
+  --d6-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --d6-font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+
+  --d6-nav-h:   48px;
+  --d6-max-w:   1100px;
+  --d6-gap:     20px;
+  --d6-section-pad: 96px;
+  --d6-rule-margin: 40px;
+
+  font-family: var(--d6-font-sans);
+  background-color: var(--d6-bg);
+  color: var(--d6-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ----------------------------------------------------------------
+   LIGHT MODE — token overrides
+   ---------------------------------------------------------------- */
+.design6.d6-light {
+  --d6-bg:          #f0f2f4;
+  --d6-bg2:         #ffffff;
+  --d6-bg3:         #e8eaed;
+  --d6-border:      #c8d0d8;
+  --d6-text:        #1a2028;
+  --d6-muted:       #5a6878;
+  --d6-accent:      #0090c0;
+  --d6-accent-dim:  rgba(0, 144, 192, 0.04);
+  --d6-accent-glow: rgba(0, 144, 192, 0.12);
+}
+
+/* Box sizing reset scoped to design6 */
+.design6 *,
+.design6 *::before,
+.design6 *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.design6 ul,
+.design6 ol {
+  list-style: none;
+}
+
+/* ----------------------------------------------------------------
+   CONTAINER
+   ---------------------------------------------------------------- */
+.design6 .d6-container {
+  width: 100%;
+  max-width: var(--d6-max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ----------------------------------------------------------------
+   SECTION BASE
+   ---------------------------------------------------------------- */
+.design6 .d6-section {
+  padding: var(--d6-section-pad) 0;
+  position: relative;
+}
+
+/* ----------------------------------------------------------------
+   SECTION HEADER / LABELS
+   ---------------------------------------------------------------- */
+.design6 .d6-section-header {
+  margin-bottom: 48px;
+}
+
+.design6 .d6-section-label {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--d6-accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.design6 .d6-section-title {
+  font-family: var(--d6-font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--d6-text);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Screen-reader only utility */
+.design6 .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------------
+   HORIZONTAL RULE UTILITY
+   ---------------------------------------------------------------- */
+.design6 .d6-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--d6-border);
+  border: none;
+  margin: var(--d6-rule-margin) 0;
+}
+
+/* ----------------------------------------------------------------
+   OUTLINED BUTTON
+   ---------------------------------------------------------------- */
+.design6 .d6-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d6-accent);
+  background: transparent;
+  border: 1px solid var(--d6-accent);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.design6 .d6-btn-outline:hover,
+.design6 .d6-btn-outline:focus-visible {
+  background: var(--d6-accent);
+  color: var(--d6-bg);
+  outline: none;
+}
+
+.design6 .d6-btn-outline:focus-visible {
+  outline: 2px solid var(--d6-accent);
+  outline-offset: 3px;
+}
+
+/* ================================================================
+   NAVIGATION
+   ================================================================ */
+.design6 .d6-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--d6-nav-h);
+  background: rgba(8, 14, 17, 0.95);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background 0.25s ease;
+}
+
+.design6.d6-light .d6-nav {
+  background: rgba(240, 242, 244, 0.95);
+}
+
+.design6 .d6-nav--scrolled {
+  border-bottom-color: var(--d6-border);
+}
+
+.design6 .d6-nav__inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  max-width: var(--d6-max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 40px;
+}
+
+/* Logo */
+.design6 .d6-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.design6 .d6-nav__logo-text {
+  font-family: var(--d6-font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--d6-text);
+  letter-spacing: 0.08em;
+}
+
+/* Logo image: hide if broken, fallback text shows */
+.design6 .d6-nav__logo img:not([src]),
+.design6 .d6-nav__logo img[src=""] {
+  display: none;
+}
+
+/* Nav links */
+.design6 .d6-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+}
+
+.design6 .d6-nav__links li {
+  display: flex;
+  align-items: center;
+}
+
+.design6 .d6-nav__sep {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-border);
+  padding: 0 10px;
+  user-select: none;
+}
+
+.design6 .d6-nav__link {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: 0.03em;
+}
+
+.design6 .d6-nav__link:hover,
+.design6 .d6-nav__link:focus-visible {
+  color: var(--d6-accent);
+  outline: none;
+}
+
+/* Actions */
+.design6 .d6-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+/* Language toggle */
+.design6 .d6-lang-toggle {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  transition: color 0.2s ease;
+}
+
+.design6 .d6-lang-toggle:hover {
+  color: var(--d6-text);
+}
+
+.design6 .d6-lang-opt {
+  color: var(--d6-muted);
+  transition: color 0.2s ease;
+}
+
+.design6 .d6-lang-opt--active {
+  color: var(--d6-accent);
+}
+
+.design6 .d6-lang-sep {
+  color: var(--d6-border);
+}
+
+/* Theme toggle */
+.design6 .d6-theme-toggle {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  transition: color 0.2s ease;
+  letter-spacing: 0.03em;
+}
+
+.design6 .d6-theme-toggle:hover {
+  color: var(--d6-accent);
+}
+
+.design6 .d6-theme-toggle .d6-theme-active {
+  color: var(--d6-accent);
+}
+
+/* Mobile menu — light mode background */
+.design6.d6-light .d6-mobile-menu {
+  background: var(--d6-bg);
+}
+
+/* Hamburger */
+.design6 .d6-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.design6 .d6-hamburger span {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--d6-text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  transform-origin: center;
+}
+
+.design6 .d6-hamburger--open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.design6 .d6-hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.design6 .d6-hamburger--open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.design6 .d6-mobile-menu {
+  position: fixed;
+  top: var(--d6-nav-h);
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: var(--d6-bg);
+  border-bottom: 1px solid var(--d6-border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.design6 .d6-mobile-menu--open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.design6 .d6-mobile-menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.design6 .d6-mobile-menu li {
+  border-bottom: 1px solid var(--d6-border);
+}
+
+.design6 .d6-mobile-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  font-family: var(--d6-font-mono);
+  font-size: 15px;
+  color: var(--d6-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.design6 .d6-mobile-menu__link:hover {
+  color: var(--d6-accent);
+}
+
+.design6 .d6-mobile-menu__arrow {
+  color: var(--d6-accent);
+  font-size: 14px;
+}
+
+.design6 .d6-mobile-menu__lang {
+  margin-top: 20px;
+}
+
+/* ================================================================
+   SCANLINES — shared utility class
+   Used on Hero, About, and Case Studies sections
+   ================================================================ */
+.design6 .d6-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 1px,
+    rgba(0, 193, 255, 0.013) 1px,
+    rgba(0, 193, 255, 0.013) 2px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Light mode: scanlines nearly invisible */
+.design6.d6-light .d6-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 1px,
+    rgba(0, 144, 192, 0.005) 1px,
+    rgba(0, 144, 192, 0.005) 2px
+  );
+}
+
+/* Sections that host scanlines need position: relative and overflow: hidden */
+.design6 .d6-has-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Container / inner content inside scanlined sections sits above the overlay */
+.design6 .d6-has-scanlines > .d6-container,
+.design6 .d6-has-scanlines > .d6-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.design6 .d6-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--d6-bg);
+  padding-top: var(--d6-nav-h);
+}
+
+/* CSS grid overlay — 48px squares at 8% opacity */
+.design6 .d6-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(26, 40, 48, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 40, 48, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Light mode: darken the grid lines to be visible on light bg */
+.design6.d6-light .d6-hero__grid {
+  background-image:
+    linear-gradient(to right, rgba(26, 40, 48, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 40, 48, 0.06) 1px, transparent 1px);
+}
+
+.design6 .d6-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--d6-max-w);
+  margin: 0 auto;
+  padding: 80px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* System label */
+.design6 .d6-hero__system-label {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--d6-accent);
+  margin-bottom: 32px;
+  line-height: 1;
+}
+
+/* Hero headline */
+.design6 .d6-hero__headline {
+  font-family: var(--d6-font-mono);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--d6-text);
+  text-transform: uppercase;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  max-width: 860px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  word-break: break-word;
+}
+
+/* Typing cursor */
+.design6 .d6-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--d6-accent);
+  margin-left: 3px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.design6 .d6-cursor--blink {
+  animation: d6-blink 1s step-end infinite;
+}
+
+@keyframes d6-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Glitch animation on load */
+.design6 .d6-glitch {
+  animation: d6-glitch-in 0.5s ease forwards;
+}
+
+@keyframes d6-glitch-in {
+  0% {
+    transform: translateX(0);
+    text-shadow: none;
+    opacity: 1;
+  }
+  10% {
+    transform: translateX(2px);
+    text-shadow: -2px 0 var(--d6-accent);
+    opacity: 0.9;
+  }
+  20% {
+    transform: translateX(-2px);
+    text-shadow: 2px 0 var(--d6-accent);
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(1px);
+    text-shadow: -1px 0 rgba(0, 193, 255, 0.5);
+  }
+  40% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+  100% {
+    transform: translateX(0);
+    text-shadow: none;
+    opacity: 1;
+  }
+}
+
+/* Hero subtext */
+.design6 .d6-hero__subtext {
+  font-family: var(--d6-font-sans);
+  font-size: 16px;
+  color: var(--d6-muted);
+  line-height: 1.65;
+  max-width: 640px;
+  margin-bottom: 36px;
+}
+
+/* ----------------------------------------------------------------
+   D6-4: HERO SYSTEM STATUS BLOCK
+   ---------------------------------------------------------------- */
+.design6 .d6-hero__status {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre;
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: rgba(0, 193, 255, 0.03);
+  border: 1px solid var(--d6-border);
+  border-radius: 2px;
+  color: var(--d6-muted);
+  letter-spacing: 0.02em;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.design6.d6-light .d6-hero__status {
+  background: rgba(0, 144, 192, 0.04);
+}
+
+.design6 .d6-status__frame {
+  color: var(--d6-border);
+}
+
+.design6 .d6-status__key {
+  color: var(--d6-muted);
+}
+
+.design6 .d6-status__val {
+  color: var(--d6-accent);
+  font-weight: 600;
+}
+
+.design6 .d6-status__bar {
+  color: var(--d6-accent);
+  opacity: 0.7;
+}
+
+.design6 .d6-status__ok {
+  color: var(--d6-accent);
+  font-weight: 600;
+  animation: d6-status-pulse 3s ease-in-out infinite;
+}
+
+.design6 .d6-status__cursor {
+  color: var(--d6-accent);
+  animation: d6-blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes d6-status-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Light mode: status block adapts */
+.design6.d6-light .d6-status__frame {
+  color: var(--d6-border);
+}
+
+/* Hero rule */
+.design6 .d6-hero__rule {
+  width: 100%;
+  height: 1px;
+  background: var(--d6-border);
+  margin-top: 56px;
+}
+
+/* Reduced-motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .design6 .d6-glitch {
+    animation: none;
+  }
+  .design6 .d6-cursor--blink,
+  .design6 .d6-status__cursor {
+    animation: none;
+    opacity: 1;
+  }
+  .design6 .d6-status__ok {
+    animation: none;
+  }
+}
+
+/* ================================================================
+   SERVICES — DATA TABLE
+   ================================================================ */
+.design6 .d6-services {
+  background: var(--d6-bg);
+}
+
+.design6 .d6-service-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--d6-border);
+}
+
+.design6 .d6-service-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 24px;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 16px;
+  border-bottom: 1px solid var(--d6-border);
+  cursor: default;
+  transition: background 0.2s ease, border-left-color 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+/* D6-5: alternating even row background tint */
+.design6 .d6-service-row:nth-child(even) {
+  background: rgba(0, 193, 255, 0.018);
+}
+
+.design6.d6-light .d6-service-row:nth-child(even) {
+  background: rgba(0, 144, 192, 0.025);
+}
+
+/* D6-5: accent left-border on hover */
+.design6 .d6-service-row:hover {
+  background: var(--d6-accent-dim);
+  border-left-color: var(--d6-accent);
+}
+
+.design6 .d6-service-row:hover .d6-service-row__arrow {
+  transform: translateX(6px);
+}
+
+.design6 .d6-service-row__index {
+  font-family: var(--d6-font-mono);
+  font-size: 14px;
+  color: var(--d6-accent);
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.design6 .d6-service-row__body {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.design6 .d6-service-row__name {
+  font-family: var(--d6-font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--d6-text);
+  line-height: 1.3;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.design6 .d6-service-row__desc {
+  font-family: var(--d6-font-sans);
+  font-size: 15px;
+  color: var(--d6-muted);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.design6 .d6-service-row__arrow {
+  font-family: var(--d6-font-mono);
+  font-size: 18px;
+  color: var(--d6-accent);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ================================================================
+   INDUSTRIES
+   ================================================================ */
+.design6 .d6-industries {
+  background: var(--d6-bg2);
+}
+
+.design6 .d6-industries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--d6-gap);
+}
+
+.design6 .d6-industry-card {
+  border: 1px solid var(--d6-border);
+  background: transparent;
+  padding: 32px;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.3s ease;
+  cursor: default;
+}
+
+.design6 .d6-industry-card:hover {
+  border-color: var(--d6-accent);
+}
+
+.design6 .d6-industry-card__name {
+  font-family: var(--d6-font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--d6-text);
+  line-height: 1.2;
+}
+
+.design6 .d6-industry-card__desc {
+  font-family: var(--d6-font-sans);
+  font-size: 14px;
+  color: var(--d6-muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.design6 .d6-industry-card__tags {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  color: var(--d6-accent);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.design6 .d6-industry-card__tag {
+  color: var(--d6-accent);
+}
+
+.design6 .d6-industry-card__tag-sep {
+  color: var(--d6-muted);
+}
+
+/* ================================================================
+   STATS  (D6-2: now 4 items)
+   ================================================================ */
+.design6 .d6-stats {
+  background: var(--d6-bg);
+  padding: 72px 0;
+}
+
+.design6 .d6-stats__row {
+  display: flex;
+  align-items: stretch;
+}
+
+.design6 .d6-stats__cell {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+
+.design6 .d6-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.design6 .d6-stat__value {
+  font-family: var(--d6-font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--d6-accent);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.design6 .d6-stat__label {
+  font-family: var(--d6-font-mono);
+  font-size: 11px;
+  color: var(--d6-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.design6 .d6-stat__divider {
+  width: 1px;
+  background: var(--d6-border);
+  align-self: stretch;
+  flex-shrink: 0;
+  margin: 8px 0;
+}
+
+/* ================================================================
+   PARTNERS  (D6-3: enhanced visibility)
+   ================================================================ */
+.design6 .d6-partners {
+  background: var(--d6-bg);
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.design6 .d6-partners__logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin-bottom: 0;
+}
+
+/* D6-3: higher base opacity, bracket styling */
+.design6 .d6-partner-name {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--d6-text);
+  opacity: 0.55;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  cursor: default;
+  white-space: nowrap;
+}
+
+/* D6-3: hover to full opacity */
+.design6 .d6-partner-name:hover {
+  opacity: 1.0;
+  color: var(--d6-accent);
+}
+
+.design6 .d6-partners__rule {
+  height: 1px;
+  background: var(--d6-border);
+  margin-bottom: 24px;
+}
+
+.design6 .d6-partners__certs {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  color: var(--d6-muted);
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  flex-wrap: wrap;
+}
+
+.design6 .d6-cert-name {
+  white-space: nowrap;
+}
+
+.design6 .d6-certs__sep {
+  color: var(--d6-border);
+}
+
+/* ================================================================
+   ABOUT SECTION  (D6-1: new section)
+   ================================================================ */
+.design6 .d6-about {
+  background: var(--d6-bg2);
+}
+
+.design6 .d6-about__subtitle {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-muted);
+  letter-spacing: 0.08em;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.design6 .d6-about__grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 64px;
+  align-items: start;
+}
+
+/* Description column */
+.design6 .d6-about__desc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.design6 .d6-about__desc {
+  font-family: var(--d6-font-sans);
+  font-size: 15px;
+  color: var(--d6-muted);
+  line-height: 1.75;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.design6 .d6-about__desc--extra {
+  opacity: 0.85;
+}
+
+/* Terminal ">" prompt prefix */
+.design6 .d6-about__prompt {
+  font-family: var(--d6-font-mono);
+  font-size: 14px;
+  color: var(--d6-accent);
+  flex-shrink: 0;
+  line-height: 1.75;
+  margin-right: 10px;
+  user-select: none;
+}
+
+/* Compliance block */
+.design6 .d6-about__compliance {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--d6-border);
+}
+
+.design6 .d6-about__compliance-label {
+  font-family: var(--d6-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--d6-accent);
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.design6 .d6-about__compliance-list {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  color: var(--d6-muted);
+  letter-spacing: 0.06em;
+  line-height: 2;
+  flex-wrap: wrap;
+}
+
+.design6 .d6-about__compliance-item {
+  white-space: nowrap;
+  cursor: default;
+  transition: color 0.2s ease;
+}
+
+.design6 .d6-about__compliance-item:hover {
+  color: var(--d6-accent);
+}
+
+.design6 .d6-about__compliance-sep {
+  color: var(--d6-border);
+}
+
+/* Stats column — dotted leader table */
+.design6 .d6-about__stats-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.design6 .d6-about__stats-label {
+  font-family: var(--d6-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--d6-accent);
+  margin-bottom: 20px;
+  line-height: 1;
+}
+
+.design6 .d6-about__stats-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--d6-border);
+}
+
+/* Individual stat row with dotted leader */
+.design6 .d6-about-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--d6-border);
+  font-family: var(--d6-font-mono);
+  font-size: 14px;
+}
+
+.design6 .d6-about-stat-row__key {
+  color: var(--d6-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.design6 .d6-about-stat-row__dots {
+  flex: 1;
+  color: var(--d6-border);
+  letter-spacing: 0.25em;
+  font-size: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 6px;
+  align-self: center;
+}
+
+.design6 .d6-about-stat-row__val {
+  color: var(--d6-accent);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  text-align: right;
+  min-width: 72px;
+}
+
+/* Light mode about */
+.design6.d6-light .d6-about {
+  background: var(--d6-bg2);
+}
+
+/* ================================================================
+   CASE STUDIES — SCAN-LINE EFFECT
+   ================================================================ */
+.design6 .d6-case-studies {
+  background: var(--d6-bg2);
+}
+
+.design6 .d6-case-studies .d6-container {
+  position: relative;
+  z-index: 1;
+}
+
+.design6 .d6-cases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.design6 .d6-case {
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.design6 .d6-case__rule {
+  height: 1px;
+  background: var(--d6-border);
+}
+
+.design6 .d6-case__title {
+  font-family: var(--d6-font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--d6-text);
+  line-height: 1.2;
+}
+
+.design6 .d6-case__client {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.design6 .d6-case__client-label {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--d6-accent);
+  flex-shrink: 0;
+}
+
+.design6 .d6-case__client-name {
+  font-family: var(--d6-font-sans);
+  font-size: 14px;
+  color: var(--d6-muted);
+}
+
+.design6 .d6-case__desc {
+  font-family: var(--d6-font-sans);
+  font-size: 15px;
+  color: var(--d6-muted);
+  line-height: 1.65;
+  max-width: 800px;
+}
+
+.design6 .d6-case__metric {
+  font-family: var(--d6-font-mono);
+  font-size: 14px;
+  color: var(--d6-muted);
+  letter-spacing: 0.05em;
+}
+
+.design6 .d6-case__metric-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--d6-accent);
+}
+
+.design6 .d6-case__metric-label {
+  color: var(--d6-muted);
+  font-size: 13px;
+}
+
+/* ================================================================
+   CONTACT
+   ================================================================ */
+.design6 .d6-contact {
+  background: var(--d6-bg);
+}
+
+.design6 .d6-contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* Left column */
+.design6 .d6-contact__left .d6-section-title {
+  margin-bottom: 40px;
+}
+
+.design6 .d6-contact__left .d6-section-label {
+  margin-bottom: 16px;
+}
+
+.design6 .d6-contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.design6 .d6-contact__detail {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--d6-border);
+}
+
+.design6 .d6-contact__detail:first-child {
+  border-top: 1px solid var(--d6-border);
+}
+
+.design6 .d6-contact__detail-label {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--d6-accent);
+  flex-shrink: 0;
+}
+
+.design6 .d6-contact__detail-value {
+  font-family: var(--d6-font-sans);
+  font-size: 15px;
+  color: var(--d6-muted);
+  line-height: 1.5;
+}
+
+.design6 .d6-contact__detail-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.design6 .d6-contact__detail-link:hover {
+  color: var(--d6-accent);
+}
+
+/* Right column — form wrapper */
+.design6 .d6-contact__right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Right column — form */
+.design6 .d6-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.design6 .d6-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.design6 .d6-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.design6 .d6-form-label {
+  font-family: var(--d6-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--d6-muted);
+  text-transform: uppercase;
+}
+
+/* Terminal-style input — bottom border only */
+.design6 .d6-form-input,
+.design6 .d6-form-textarea {
+  font-family: var(--d6-font-sans);
+  font-size: 15px;
+  color: var(--d6-text);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--d6-border);
+  border-radius: 0;
+  padding: 10px 0;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.design6 .d6-form-textarea {
+  resize: vertical;
+  line-height: 1.6;
+  min-height: 120px;
+}
+
+.design6 .d6-form-input::placeholder,
+.design6 .d6-form-textarea::placeholder {
+  color: rgba(90, 112, 128, 0.5);
+  font-size: 14px;
+}
+
+.design6 .d6-form-input:focus,
+.design6 .d6-form-textarea:focus {
+  border-bottom-color: var(--d6-accent);
+}
+
+/* Submit button */
+.design6 .d6-form-submit {
+  align-self: flex-start;
+  height: 44px;
+  padding: 0 28px;
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--d6-accent);
+  background: transparent;
+  border: 1px solid var(--d6-accent);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.design6 .d6-form-submit:hover,
+.design6 .d6-form-submit:focus-visible {
+  background: var(--d6-accent);
+  color: var(--d6-bg);
+  outline: none;
+}
+
+.design6 .d6-form-submit:focus-visible {
+  outline: 2px solid var(--d6-accent);
+  outline-offset: 3px;
+}
+
+.design6 .d6-form-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.design6 .d6-form-error {
+  margin-top: 0.75rem;
+  font-family: var(--d6-font-mono);
+  color: var(--d6-accent);
+  font-size: 13px;
+}
+
+/* Thank-you state */
+.design6 .d6-form-thanks {
+  padding: 32px 0;
+}
+
+.design6 .d6-form-thanks__prompt {
+  font-family: var(--d6-font-mono);
+  font-size: 15px;
+  color: var(--d6-accent);
+  line-height: 1.6;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.design6 .d6-footer {
+  background: var(--d6-bg3);
+  border-top: 1px solid var(--d6-border);
+  padding: 56px 0 32px;
+}
+
+.design6 .d6-footer__inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.design6 .d6-footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.design6 .d6-footer__link {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.design6 .d6-footer__link:hover {
+  color: var(--d6-accent);
+}
+
+.design6 .d6-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--d6-border);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.design6 .d6-footer__copyright {
+  font-family: var(--d6-font-mono);
+  font-size: 11px;
+  color: var(--d6-muted);
+  letter-spacing: 0.04em;
+}
+
+.design6 .d6-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.design6 .d6-footer__social-link {
+  font-family: var(--d6-font-mono);
+  font-size: 13px;
+  color: var(--d6-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  letter-spacing: 0.05em;
+}
+
+.design6 .d6-footer__social-link:hover {
+  color: var(--d6-accent);
+}
+
+/* ================================================================
+   SCROLL REVEAL — useScrollReveal sets these inline,
+   but we declare base state for no-JS fallback
+   ================================================================ */
+/* (The hook sets opacity/transform inline; this is purely for reference) */
+
+/* ================================================================
+   RESPONSIVE — 768px and below
+   ================================================================ */
+@media (max-width: 768px) {
+  /* Prevent any child from causing horizontal scroll */
+  .design6 {
+    --d6-section-pad: 64px;
+    overflow-x: hidden;
+  }
+
+  /* Nav */
+  .design6 .d6-nav__links {
+    display: none;
+  }
+
+  /* Hide theme toggle and lang toggle from the top bar on mobile — they live in the drawer */
+  .design6 .d6-nav__actions .d6-theme-toggle,
+  .design6 .d6-nav__actions .d6-lang-toggle {
+    display: none;
+  }
+
+  /* Tighten nav inner gap on mobile — logo pushes left, hamburger to right */
+  .design6 .d6-nav__inner {
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .design6 .d6-hamburger {
+    display: flex;
+    /* Ensure tappable area meets 44px minimum */
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Mobile drawer — solid background, full-width, above content */
+  .design6 .d6-mobile-menu {
+    /* Ensure it fully covers any content behind it */
+    background: var(--d6-bg);
+    /* Raise z-index above everything except nav */
+    z-index: 98;
+    /* Allow drawer content to scroll if it gets tall */
+    overflow-y: auto;
+    max-height: calc(100vh - var(--d6-nav-h));
+  }
+
+  .design6.d6-light .d6-mobile-menu {
+    background: var(--d6-bg);
+  }
+
+  /* Mobile menu links — 44px minimum touch target */
+  .design6 .d6-mobile-menu__link {
+    min-height: 44px;
+    padding: 10px 0;
+  }
+
+  /* Mobile drawer toggles — 44px touch targets, stacked rows */
+  .design6 .d6-mobile-menu__lang {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--d6-border);
+  }
+
+  .design6 .d6-mobile-menu__lang .d6-theme-toggle,
+  .design6 .d6-mobile-menu__lang .d6-lang-toggle {
+    min-height: 44px;
+    padding: 0 0;
+    justify-content: flex-start;
+    font-size: 15px;
+    border-bottom: 1px solid var(--d6-border);
+  }
+
+  /* Hero */
+  .design6 .d6-hero__inner {
+    padding: 60px 16px 60px;
+  }
+
+  .design6 .d6-hero__headline {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+
+  .design6 .d6-hero__subtext {
+    font-size: 15px;
+  }
+
+  .design6 .d6-hero__rule {
+    margin-top: 40px;
+  }
+
+  /* Hero status block — smaller text, scrollable container */
+  .design6 .d6-hero__status {
+    font-size: 11px;
+    padding: 12px 14px;
+    margin-top: 24px;
+    /* Contain the fixed-width ASCII art without layout overflow */
+    max-width: calc(100vw - 32px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Services table */
+  .design6 .d6-service-row {
+    grid-template-columns: 32px 1fr 20px;
+    gap: 12px;
+    padding: 18px 12px;
+  }
+
+  .design6 .d6-service-row__body {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .design6 .d6-service-row__name {
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .design6 .d6-service-row__desc {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Industries → 1 col */
+  .design6 .d6-industries-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .design6 .d6-industry-card {
+    padding: 24px;
+  }
+
+  /* Stats — 2-column grid on tablet, stack on narrow */
+  .design6 .d6-stats__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .design6 .d6-stats__cell {
+    flex-direction: column;
+    border-bottom: 1px solid var(--d6-border);
+  }
+
+  /* Hide the inline dividers — border handles separation */
+  .design6 .d6-stat__divider {
+    display: none;
+  }
+
+  .design6 .d6-stat__value {
+    font-size: 32px;
+  }
+
+  /* Partners logos wrap & center */
+  .design6 .d6-partners__logos {
+    justify-content: center;
+    gap: 16px 24px;
+  }
+
+  /* About → stacked */
+  .design6 .d6-about__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Show stats first on mobile */
+  .design6 .d6-about__stats-col {
+    order: -1;
+  }
+
+  /* Contact stacked */
+  .design6 .d6-contact__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .design6 .d6-form-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Form submit — full width on mobile for easier tapping */
+  .design6 .d6-form-submit {
+    align-self: stretch;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* CTA button — full width on mobile */
+  .design6 .d6-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Footer */
+  .design6 .d6-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .design6 .d6-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Contact detail value — allow wrapping on narrow */
+  .design6 .d6-contact__detail-value {
+    font-size: 14px;
+    word-break: break-word;
+  }
+
+  /* About compliance items — allow wrap */
+  .design6 .d6-about__compliance-list {
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .design6 {
+    --d6-section-pad: 56px;
+  }
+
+  .design6 .d6-container {
+    padding: 0 16px;
+  }
+
+  .design6 .d6-hero__inner {
+    padding: 48px 16px 48px;
+  }
+
+  .design6 .d6-hero__headline {
+    font-size: clamp(20px, 7vw, 28px);
+  }
+
+  /* Section title — prevent overflow on very small screens */
+  .design6 .d6-section-title {
+    font-size: clamp(18px, 5.5vw, 24px);
+    word-break: break-word;
+  }
+
+  /* Stats — single column at 480px and below */
+  .design6 .d6-stats__row {
+    grid-template-columns: 1fr;
+  }
+
+  .design6 .d6-stats__cell {
+    border-bottom: 1px solid var(--d6-border);
+  }
+
+  .design6 .d6-stat__value {
+    font-size: 28px;
+  }
+
+  .design6 .d6-industry-card {
+    padding: 20px;
+  }
+
+  .design6 .d6-footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .design6 .d6-case__title {
+    font-size: clamp(16px, 5vw, 18px);
+    word-break: break-word;
+  }
+
+  /* Status block — tighter padding, constrained width */
+  .design6 .d6-hero__status {
+    font-size: 9.5px;
+    padding: 10px 12px;
+    max-width: calc(100vw - 32px);
+    line-height: 1.6;
+  }
+
+  .design6 .d6-about-stat-row__val {
+    font-size: 15px;
+    min-width: 56px;
+  }
+
+  /* Partners — stack tighter */
+  .design6 .d6-partners__logos {
+    gap: 14px 20px;
+  }
+
+  .design6 .d6-partner-name {
+    font-size: 12px;
+  }
+
+  /* Service row — tighter on very small screens */
+  .design6 .d6-service-row {
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 16px 8px;
+  }
+
+  /* Hide the arrow on very small screens to save space */
+  .design6 .d6-service-row__arrow {
+    display: none;
+  }
+
+  .design6 .d6-service-row__name {
+    font-size: 15px;
+  }
+
+  /* Contact detail grid — narrower label column */
+  .design6 .d6-contact__detail {
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  /* Section header bottom margin tighter */
+  .design6 .d6-section-header {
+    margin-bottom: 32px;
+  }
+
+  /* About stat row — dots can shrink more aggressively */
+  .design6 .d6-about-stat-row {
+    font-size: 13px;
+    padding: 12px 0;
+  }
+
+  .design6 .d6-about-stat-row__key {
+    font-size: 11px;
+  }
+
+  /* Footer bottom — stack tighter */
+  .design6 .d6-footer__bottom {
+    gap: 10px;
+  }
+
+  .design6 .d6-footer__copyright {
+    font-size: 10px;
+  }
+}
+
+/* Extra-narrow screens (320px) */
+@media (max-width: 360px) {
+  .design6 .d6-container {
+    padding: 0 12px;
+  }
+
+  .design6 .d6-hero__inner {
+    padding: 40px 12px 40px;
+  }
+
+  /* Status block at 320px — smallest readable size */
+  .design6 .d6-hero__status {
+    font-size: 8.5px;
+    padding: 8px 10px;
+    max-width: calc(100vw - 24px);
+    line-height: 1.55;
+  }
+
+  .design6 .d6-hero__headline {
+    font-size: clamp(18px, 8vw, 22px);
+  }
+
+  .design6 .d6-section-title {
+    font-size: clamp(16px, 6vw, 20px);
+  }
+
+  /* Nav — tighten inner padding */
+  .design6 .d6-nav__inner {
+    padding: 0 12px;
+    gap: 0;
+  }
+
+  /* Ensure logo + hamburger fit side by side */
+  .design6 .d6-nav__logo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Service row — minimal padding at 320px */
+  .design6 .d6-service-row {
+    padding: 14px 4px;
+    gap: 8px;
+  }
+
+  /* Partners — smaller text */
+  .design6 .d6-partner-name {
+    font-size: 11px;
+  }
+
+  /* Footer link size */
+  .design6 .d6-footer__link {
+    font-size: 12px;
+  }
+}
+
+/* ================================================================
+   FOCUS STYLES — WCAG 2.1 AA
+   ================================================================ */
+.design6 a:focus-visible,
+.design6 button:focus-visible,
+.design6 input:focus-visible,
+.design6 textarea:focus-visible {
+  outline: 2px solid var(--d6-accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.design6 .d6-form-input:focus-visible,
+.design6 .d6-form-textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--d6-accent);
+}
+
+/* ================================================================
+   PRINT — Strip decorative elements
+   ================================================================ */
+@media print {
+  .design6 .d6-nav,
+  .design6 .d6-hero__grid,
+  .design6 .d6-scanlines,
+  .design6 .d6-cursor,
+  .design6 .d6-status__cursor {
+    display: none !important;
+  }
+
+  .design6 {
+    background: #fff;
+    color: #000;
+  }
+}

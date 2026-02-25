@@ -4,6 +4,7 @@ const translations = {
     nav: {
       services: 'Services',
       about: 'About',
+      industries: 'Industries',
       clients: 'Projects',
       contact: 'Contact',
     },
@@ -17,7 +18,7 @@ const translations = {
       cta2: 'Get in Touch',
     },
 
-    // Services
+    // Services (6 total)
     services: {
       title: 'Our Solutions',
       subtitle: 'End-to-end technology and security solutions for critical infrastructure',
@@ -37,6 +38,78 @@ const translations = {
         name: 'Anti-Drone Defense Systems',
         desc: 'The "Reidana" detection and neutralization complex provides real-time UAV monitoring with radio ether scanning, automated threat response, and configurable drone whitelisting across a 2km operational radius.',
       },
+      faceRecognition: {
+        name: 'Facial Recognition & Access Control',
+        desc: 'Biometric identification systems for secure facility access, personnel tracking, and restricted zone management — integrated with turnstiles, barriers, and centralized access management platforms.',
+      },
+      droneInspection: {
+        name: 'Drone Inspection (Corrosion & Rust)',
+        desc: 'Autonomous UAV-based visual inspection of pipelines, tanks, and structural assets using AI-powered corrosion and rust detection — reducing manual inspection time by up to 40% while improving defect coverage.',
+      },
+    },
+
+    // Industries (4)
+    industries: {
+      title: 'Industries We Serve',
+      subtitle: 'Tailored solutions for sectors that demand the highest standards of safety and compliance',
+      items: [
+        {
+          name: 'Oil & Gas',
+          desc: 'Upstream, midstream, and downstream security for extraction sites, refineries, and pipeline networks.',
+          tags: ['Upstream', 'Midstream', 'Downstream'],
+        },
+        {
+          name: 'Mining & Metals',
+          desc: 'Perimeter protection, equipment monitoring, and environmental compliance for mining operations.',
+          tags: ['Open Pit', 'Underground', 'Processing'],
+        },
+        {
+          name: 'Critical Infrastructure',
+          desc: 'Monitoring systems for transport hubs, power plants, water treatment, and public facilities.',
+          tags: ['Energy', 'Transport', 'Utilities'],
+        },
+        {
+          name: 'Government & Defense',
+          desc: 'Classified security solutions for government facilities, military installations, and border control.',
+          tags: ['Federal', 'Municipal', 'Defense'],
+        },
+      ],
+    },
+
+    // Case Studies (3)
+    caseStudies: {
+      title: 'Case Studies',
+      subtitle: 'Proven results across major deployments',
+      items: [
+        {
+          title: 'EXPO-2017 Structural Monitoring',
+          client: 'EXPO-2017 Astana',
+          desc: 'Deployed 188 fiber optic sensors across the Sphere pavilion for real-time structural health monitoring during Kazakhstan\'s international exposition.',
+          metric: '188 sensors deployed',
+          metricValue: '188',
+        },
+        {
+          title: 'Oil Field Video Analytics',
+          client: 'KarazhanbasMunai',
+          desc: 'Implemented ISL VISION across oil extraction facilities, achieving significant reduction in unauthorized access incidents and operational downtime.',
+          metric: '40% reduction in inspection time',
+          metricValue: '-40%',
+        },
+        {
+          title: 'Metro Surveillance Network',
+          client: 'Baku Metro',
+          desc: 'Designed and installed 800+ camera surveillance system with facial recognition and crowd analytics for one of the CIS region\'s busiest metro networks.',
+          metric: '800+ cameras installed',
+          metricValue: '800+',
+        },
+      ],
+    },
+
+    // Partners
+    partners: {
+      title: 'Trusted By',
+      subtitle: 'Strategic partnerships with industry leaders',
+      logos: ['NCOC', 'TCO', 'KazMunayGas', 'KazTransOil', 'Tengizchevroil', 'Karachaganak'],
     },
 
     // Metrics — KPI improvements from real deployments
@@ -126,6 +199,7 @@ const translations = {
     nav: {
       services: 'Решения',
       about: 'О компании',
+      industries: 'Отрасли',
       clients: 'Проекты',
       contact: 'Контакты',
     },
@@ -139,7 +213,7 @@ const translations = {
       cta2: 'Связаться с нами',
     },
 
-    // Services
+    // Services (6 total)
     services: {
       title: 'Наши решения',
       subtitle: 'Комплексные технологические решения для критической инфраструктуры',
@@ -159,6 +233,78 @@ const translations = {
         name: 'Системы противодействия БПЛА',
         desc: 'Комплекс обнаружения и нейтрализации «Рейдана» обеспечивает мониторинг БПЛА в реальном времени со сканированием радиоэфира, автоматическим реагированием и настраиваемыми белыми списками дронов в радиусе до 2 км.',
       },
+      faceRecognition: {
+        name: 'Распознавание лиц и контроль доступа',
+        desc: 'Биометрические системы идентификации для безопасного доступа на объекты, учёта персонала и управления зонами ограниченного доступа — интеграция с турникетами, шлагбаумами и централизованными платформами управления доступом.',
+      },
+      droneInspection: {
+        name: 'Дрон-инспекция (коррозия и ржавчина)',
+        desc: 'Автономная визуальная инспекция трубопроводов, резервуаров и конструкций с помощью БПЛА и ИИ-детекции коррозии и ржавчины — сокращение времени ручной инспекции до 40% при повышении охвата дефектов.',
+      },
+    },
+
+    // Industries (4)
+    industries: {
+      title: 'Отрасли',
+      subtitle: 'Решения, адаптированные для секторов с высочайшими стандартами безопасности',
+      items: [
+        {
+          name: 'Нефть и газ',
+          desc: 'Безопасность добычи, переработки и транспортировки на месторождениях, НПЗ и трубопроводных сетях.',
+          tags: ['Добыча', 'Переработка', 'Транспортировка'],
+        },
+        {
+          name: 'Горнодобыча и металлургия',
+          desc: 'Периметральная защита, мониторинг оборудования и экологический контроль на горнодобывающих предприятиях.',
+          tags: ['Открытый способ', 'Подземный', 'Обогащение'],
+        },
+        {
+          name: 'Критическая инфраструктура',
+          desc: 'Системы мониторинга для транспортных узлов, электростанций, водоочистных сооружений и общественных объектов.',
+          tags: ['Энергетика', 'Транспорт', 'ЖКХ'],
+        },
+        {
+          name: 'Государство и оборона',
+          desc: 'Защищённые решения для государственных объектов, военных установок и пограничного контроля.',
+          tags: ['Федеральный', 'Муниципальный', 'Оборона'],
+        },
+      ],
+    },
+
+    // Case Studies (3)
+    caseStudies: {
+      title: 'Кейсы',
+      subtitle: 'Подтверждённые результаты крупных внедрений',
+      items: [
+        {
+          title: 'Мониторинг конструкций EXPO-2017',
+          client: 'EXPO-2017 Астана',
+          desc: 'Развёрнуто 188 оптоволоконных датчиков по павильону «Сфера» для мониторинга конструкций в реальном времени во время международной выставки Казахстана.',
+          metric: '188 датчиков развёрнуто',
+          metricValue: '188',
+        },
+        {
+          title: 'Видеоаналитика на месторождении',
+          client: 'КаражанбасМунай',
+          desc: 'Внедрение ISL VISION на объектах нефтедобычи с достижением значительного сокращения инцидентов несанкционированного доступа и простоев.',
+          metric: 'Сокращение времени инспекции на 40%',
+          metricValue: '-40%',
+        },
+        {
+          title: 'Сеть видеонаблюдения метро',
+          client: 'Бакинское метро',
+          desc: 'Спроектирована и установлена система из 800+ камер с распознаванием лиц и аналитикой потоков для одной из самых загруженных сетей метро региона СНГ.',
+          metric: '800+ камер установлено',
+          metricValue: '800+',
+        },
+      ],
+    },
+
+    // Partners
+    partners: {
+      title: 'Нам доверяют',
+      subtitle: 'Стратегическое партнёрство с лидерами отрасли',
+      logos: ['NCOC', 'TCO', 'КазМунайГаз', 'КазТрансОйл', 'Тенгизшевройл', 'Карачаганак'],
     },
 
     // Metrics

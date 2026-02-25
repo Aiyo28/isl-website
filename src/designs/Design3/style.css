@@ -23,6 +23,8 @@
   scroll-behavior: smooth;
   overflow-x: hidden;
   font-feature-settings: 'kern' 1, 'liga' 1;
+  /* Prevent any absolutely-positioned child from creating horizontal scroll */
+  position: relative;
 }
 
 /* ─── Stagger animation baseline ──────────────────────────── */
@@ -284,6 +286,8 @@
   top: 72px;
   left: 0;
   right: 0;
+  /* Must sit above all page sections including hero (z-index 1) */
+  z-index: 999;
   background: #ffffff;
   border-top: 1px solid rgba(26, 43, 74, 0.06);
   box-shadow: 0 16px 48px rgba(26, 43, 74, 0.12);
@@ -291,6 +295,9 @@
   transform: translateY(-8px);
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.3s ease;
+  /* Ensure solid fill — no inherited transparency */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .design3 .d3-nav__drawer.open {
   opacity: 1;
@@ -373,7 +380,7 @@
   max-width: 1440px;
   margin: 0 auto;
   width: 100%;
-  padding: 5.5rem 2.5rem 6.5rem;
+  padding: 6rem 2.5rem 6.5rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5rem;
@@ -403,7 +410,7 @@
   font-size: clamp(3rem, 7.5vw, 5.5rem);
   font-weight: 400;
   line-height: 1.04;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   color: #ffffff;
 }
 
@@ -450,7 +457,7 @@
   align-items: flex-start;
 }
 
-/* Blue color block behind media */
+/* Blue color block behind media — entrance + gentle drift */
 .design3 .d3-hero__media-block {
   position: absolute;
   top: -2.5rem;
@@ -459,9 +466,11 @@
   height: 110%;
   background: linear-gradient(145deg, #1A9FD4 0%, #0078B4 100%);
   z-index: 0;
+  animation: d3-block-enter 1s cubic-bezier(0.16, 1, 0.3, 1) both,
+             d3-block-drift 8s ease-in-out 1s infinite alternate;
 }
 
-/* Media frame */
+/* Media frame — entrance + subtle hover lift */
 .design3 .d3-hero__media-frame {
   position: relative;
   z-index: 1;
@@ -469,16 +478,49 @@
   overflow: hidden;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255,255,255,0.06);
+  animation: d3-frame-enter 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.6s ease;
 }
+.design3 .d3-hero__media-frame:hover {
+  transform: translateY(-6px) scale(1.005);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+}
+
 .design3 .d3-hero__media-img {
   display: block;
   width: 100%;
   height: auto;
+  min-height: 340px;
   max-height: 480px;
   object-fit: cover;
+  aspect-ratio: 16 / 10;
+  animation: d3-hero-ken-burns 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-/* Floating keyword tags */
+/* Blue block entrance — slides from right */
+@keyframes d3-block-enter {
+  from { transform: translateX(60px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+/* Blue block subtle breathing drift */
+@keyframes d3-block-drift {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(4px, -6px); }
+}
+/* Image frame entrance — slides from bottom */
+@keyframes d3-frame-enter {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+/* Slow Ken Burns zoom on the photo */
+@keyframes d3-hero-ken-burns {
+  0%   { transform: scale(1)    translate(0, 0); }
+  100% { transform: scale(1.06) translate(-1%, -0.8%); }
+}
+
+/* Floating keyword tags — staggered entrance */
 .design3 .d3-hero__media-tag {
   position: absolute;
   bottom: -1.5rem;
@@ -487,7 +529,13 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  animation: d3-tags-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
 }
+@keyframes d3-tags-enter {
+  from { transform: translateX(-20px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
 .design3 .d3-hero__media-tag span {
   display: inline-block;
   background: #ffffff;
@@ -526,7 +574,7 @@
 /* ─── SERVICES — Horizontal editorial scroll ────────────────── */
 .design3 .d3-services {
   background: #F5F7FA;
-  padding: 6.5rem 0 4.5rem;
+  padding: 6rem 0 5rem;
   position: relative;
 }
 
@@ -622,6 +670,7 @@
 }
 .design3 .d3-services__panel:first-child {
   margin-left: 2.5rem;
+  border-left: 1px solid #E8EDF3;
 }
 .design3 .d3-services__panel:last-child {
   margin-right: 2.5rem;
@@ -637,13 +686,13 @@
   font-size: clamp(4.5rem, 10vw, 8.5rem);
   font-weight: 400;
   line-height: 1;
-  opacity: 0.08;
+  opacity: 0.12;
   letter-spacing: -0.03em;
   user-select: none;
   transition: opacity 0.35s ease;
 }
 .design3 .d3-services__panel:hover .d3-services__num {
-  opacity: 0.16;
+  opacity: 0.18;
 }
 .design3 .d3-services__num-denom {
   font-size: 0.3em;
@@ -661,7 +710,7 @@
   transition: width 0.35s ease;
 }
 .design3 .d3-services__panel:hover .d3-services__panel-bar {
-  width: 5px;
+  width: 4px;
 }
 
 /* Panel content */
@@ -736,7 +785,8 @@
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 0;
-  padding: 0;
+  /* Vertical padding expands the tap target to 44px without changing visual height */
+  padding: 1.3125rem 0;
 }
 .design3 .d3-services__dot.active {
   background: #1A9FD4;
@@ -763,7 +813,7 @@
 /* ─── METRICS — Editorial KPI strip ───────────────────────── */
 .design3 .d3-metrics {
   background: #ffffff;
-  padding: 5.5rem 0;
+  padding: 6rem 0;
   border-top: 1px solid #E8EDF3;
   border-bottom: 1px solid #E8EDF3;
 }
@@ -848,7 +898,7 @@
 /* ─── ABOUT ─────────────────────────────────────────────────── */
 .design3 .d3-about {
   background: #ffffff;
-  padding: 8rem 0;
+  padding: 6.5rem 0;
   position: relative;
   overflow: hidden;
 }
@@ -1289,6 +1339,8 @@
   color: #ffffff;
   font-weight: 400;
   line-height: 1.5;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .design3 .d3-contact__detail-link {
   color: #ffffff;
@@ -1430,6 +1482,17 @@
 }
 .design3 .d3-contact__submit:hover .d3-contact__submit-arrow {
   transform: translateX(4px);
+}
+
+.design3 .d3-contact__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.design3 .d3-contact__error {
+  margin-top: 0.75rem;
+  color: #ff6b6b;
+  font-size: 0.85rem;
 }
 
 /* Thanks */
@@ -1606,15 +1669,38 @@
     grid-template-columns: 1fr;
     gap: 3rem;
   }
+  .design3 .d3-contact__form-row {
+    grid-template-columns: 1fr;
+  }
   .design3 .d3-contact__deco {
     display: none;
   }
 
+  /* Switch metrics from flex-row to 2-col grid at tablet.
+     The sep divs become hidden; grid cells provide borders instead. */
   .design3 .d3-metrics__grid {
+    display: flex;
     flex-wrap: wrap;
+    border-top: 1px solid #E8EDF3;
+    border-bottom: 1px solid #E8EDF3;
+  }
+  .design3 .d3-metrics__sep {
+    display: none;
   }
   .design3 .d3-metrics__cell {
-    flex: 1 1 45%;
+    flex: 0 0 50%;
+    display: flex;
+    align-items: stretch;
+    border-right: 1px solid #E8EDF3;
+    border-bottom: 1px solid #E8EDF3;
+  }
+  /* Right cells in each row: no right border */
+  .design3 .d3-metrics__cell:nth-of-type(2n) {
+    border-right: none;
+  }
+  /* Bottom row: remove bottom border */
+  .design3 .d3-metrics__cell:nth-last-of-type(-n+2) {
+    border-bottom: none;
   }
   .design3 .d3-metric {
     padding: 2rem 1rem;
@@ -1647,19 +1733,28 @@
 
   /* Hero */
   .design3 .d3-hero__layout {
-    padding: 3rem 1.25rem 4rem;
-    gap: 2.5rem;
+    padding: 3rem 1.25rem 5rem;
+    gap: 2rem;
+  }
+  .design3 .d3-hero__text {
+    gap: 1.5rem;
   }
   .design3 .d3-hero__media-block {
     display: none;
   }
+  /* Keep tags inside the viewport — no negative left offset on mobile */
   .design3 .d3-hero__media-tag {
-    bottom: -1rem;
-    left: -0.25rem;
+    bottom: -0.75rem;
+    left: 0;
   }
+  .design3 .d3-hero__media-img {
+    min-height: 220px;
+    max-height: 320px;
+  }
+  /* Give enough bottom padding so scroll cue never overlaps content */
   .design3 .d3-hero__scroll-cue {
     left: 1.25rem;
-    bottom: 1.5rem;
+    bottom: 1.25rem;
   }
   .design3 .d3-hero__ctas {
     flex-direction: column;
@@ -1668,6 +1763,8 @@
   .design3 .d3-btn {
     width: 100%;
     justify-content: center;
+    /* Ensure 44px minimum touch target height */
+    min-height: 44px;
   }
 
   /* Services */
@@ -1690,20 +1787,36 @@
   }
   .design3 .d3-services__track {
     scroll-snap-type: x mandatory;
+    /* Padding-right so the last card doesn't flush against the edge */
+    padding-right: 1.25rem;
   }
   .design3 .d3-services__panel {
-    flex: 0 0 90vw;
-    min-height: 400px;
-    padding: 2.5rem 1.75rem 2rem;
+    /* 85vw so the edge of the next panel peeks into view, signalling scroll */
+    flex: 0 0 85vw;
+    min-height: 380px;
+    padding: 2rem 1.5rem 1.75rem;
+    max-width: none;
+  }
+  .design3 .d3-services__panel-desc {
+    max-width: none;
   }
   .design3 .d3-services__panel:first-child {
     margin-left: 1.25rem;
   }
   .design3 .d3-services__panel:last-child {
-    margin-right: 1.25rem;
+    /* No extra right margin — padding-right on track handles the gap */
+    margin-right: 0;
   }
   .design3 .d3-services__dots {
     padding: 0 1.25rem;
+    /* Increase gap so dots are easier to tap */
+    gap: 0.75rem;
+  }
+  /* Dot touch target: wrap in a taller hit area */
+  .design3 .d3-services__dot {
+    /* Visual size unchanged, but pad vertically to reach 44px tap target */
+    padding: 1.25rem 0;
+    height: auto;
   }
   .design3 .d3-services__hint {
     padding: 0 1.25rem;
@@ -1716,20 +1829,27 @@
   .design3 .d3-metrics__inner {
     padding: 0 1.25rem;
   }
+  /* On mobile revert to single-column flex stack */
   .design3 .d3-metrics__grid {
     flex-direction: column;
-    border-top: none;
+    flex-wrap: nowrap;
+    border-top: 1px solid #E8EDF3;
+    border-bottom: 1px solid #E8EDF3;
   }
   .design3 .d3-metrics__cell {
-    flex: 1 1 100%;
+    flex: 0 0 100%;
+    border-right: none;
+    border-bottom: 1px solid #E8EDF3;
   }
+  .design3 .d3-metrics__cell:last-of-type {
+    border-bottom: none;
+  }
+  /* Hide the explicit sep elements — cell borders handle it */
   .design3 .d3-metrics__sep {
-    width: 100%;
-    height: 1px;
-    margin: 0;
+    display: none;
   }
   .design3 .d3-metric {
-    padding: 1.25rem 0;
+    padding: 1.25rem 0.75rem;
   }
 
   /* About */
@@ -1758,6 +1878,12 @@
   }
   .design3 .d3-about__badges {
     flex-direction: column;
+    gap: 0.75rem;
+  }
+  /* Badge items: allow text to wrap inside and prevent horizontal overflow */
+  .design3 .d3-about__badge {
+    flex-wrap: wrap;
+    width: 100%;
   }
   .design3 .d3-about__quote {
     padding-left: 1.5rem;
@@ -1770,12 +1896,34 @@
   .design3 .d3-clients__inner {
     padding: 0 1.25rem;
   }
+  .design3 .d3-clients__header {
+    margin-bottom: 2.5rem;
+  }
   .design3 .d3-clients__grid {
     grid-template-columns: 1fr;
     gap: 1px;
   }
+  /* Normalize card padding and font sizes for single-column layout */
   .design3 .d3-clients__card--lg {
     grid-column: 1;
+    padding: 2.5rem 1.5rem;
+  }
+  .design3 .d3-clients__card--md {
+    grid-column: 1;
+    padding: 2rem 1.5rem;
+  }
+  .design3 .d3-clients__card--sm {
+    padding: 1.75rem 1.5rem;
+  }
+  .design3 .d3-clients__card--lg .d3-clients__card-name {
+    font-size: 1.75rem;
+  }
+  .design3 .d3-clients__card--md .d3-clients__card-name {
+    font-size: 1.375rem;
+  }
+  /* Note: remove the 60ch max-width — it causes no overflow but let it wrap naturally */
+  .design3 .d3-clients__note {
+    max-width: none;
   }
 
   /* Contact */
@@ -1797,6 +1945,15 @@
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
+  /* Ensure submit button meets 44px minimum touch target */
+  .design3 .d3-contact__submit {
+    min-height: 44px;
+    padding: 0.875rem 1.5rem;
+  }
+  /* Ensure all inputs meet 44px touch target */
+  .design3 .d3-contact__input {
+    min-height: 44px;
+  }
 
   /* Footer */
   .design3 .d3-footer__inner {
@@ -1807,6 +1964,96 @@
   }
   .design3 .d3-footer__legal {
     margin-left: 0;
+  }
+  .design3 .d3-footer__top {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+}
+
+/* ─── RESPONSIVE — Very small screens ≤ 380px ──────────────── */
+/* Handles 320px edge case — reinforces 640px rules with tighter values */
+@media (max-width: 380px) {
+  /* Nav */
+  .design3 .d3-nav__inner {
+    padding: 0 1rem;
+  }
+  .design3 .d3-nav__drawer ul {
+    padding: 0.75rem 1rem 1.25rem;
+  }
+
+  /* Hero */
+  .design3 .d3-hero__layout {
+    padding: 2.5rem 1rem 4.5rem;
+  }
+  .design3 .d3-hero__eyebrow {
+    font-size: 0.625rem;
+  }
+  /* Clamp the headline tighter so it fits on 320px without excessive height */
+  .design3 .d3-hero__headline {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  /* Tighten the media tag further so it never clips */
+  .design3 .d3-hero__media-tag {
+    left: 0.25rem;
+  }
+
+  /* Services */
+  .design3 .d3-services__header {
+    padding: 0 1rem;
+  }
+  .design3 .d3-services__panel {
+    /* Fill nearly the full viewport — show just a sliver of next */
+    flex: 0 0 88vw;
+    padding: 1.75rem 1.25rem 1.5rem;
+    min-height: 340px;
+  }
+  .design3 .d3-services__panel:first-child {
+    margin-left: 1rem;
+  }
+
+  /* Metrics */
+  .design3 .d3-metrics__inner {
+    padding: 0 1rem;
+  }
+  .design3 .d3-metric {
+    padding: 1rem 0.75rem;
+  }
+  .design3 .d3-metric__value {
+    font-size: 2rem;
+  }
+
+  /* About */
+  .design3 .d3-about__inner {
+    padding: 0 1rem;
+  }
+  .design3 .d3-about__badge {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.75rem;
+  }
+  .design3 .d3-about__badge-sep,
+  .design3 .d3-about__badge-detail {
+    /* Wrap detail text to new line on the narrowest screens */
+    display: block;
+    padding-left: 0.875rem; /* align under org text */
+  }
+
+  /* Clients */
+  .design3 .d3-clients__inner {
+    padding: 0 1rem;
+  }
+
+  /* Contact */
+  .design3 .d3-contact__inner {
+    padding: 0 1rem;
+  }
+  .design3 .d3-contact__form-wrap {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Footer */
+  .design3 .d3-footer__inner {
+    padding: 0 1rem;
   }
 }
 

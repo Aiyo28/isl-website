@@ -18,7 +18,7 @@ export default function App() {
         <Route path="/5" element={<Design6 />} />
         {/* Intent-driven SEO scenario pages — built once against the
             current default design (Design4). See src/seo/scenarios.js
-            and SEO.md. */}
+            and docs/specs/SEO.md. */}
         <Route path="/resheniya/:slug" element={<ScenarioPage />} />
       </Routes>
     </BrowserRouter>

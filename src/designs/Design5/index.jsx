@@ -671,7 +671,7 @@ function About() {
           <div className="d5-about__col-right" ref={colRightRef}>
             <div className="d5-about__img-wrap">
               <img
-                src="/assets/data-center.jpg"
+                src="/assets/data-center2.jpeg"
                 alt="ISL data center operations"
                 className="d5-about__img"
                 loading="lazy"

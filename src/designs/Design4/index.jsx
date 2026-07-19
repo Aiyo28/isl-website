@@ -730,7 +730,7 @@ function About() {
           <div className="d4-about__deco d4-about__deco--dot3" aria-hidden="true" />
           <div className="d4-about__image">
             <img
-              src="/assets/data-center.jpg"
+              src="/assets/data-center2.jpeg"
               alt="ISL operations center"
               className="d4-about__image-el"
               loading="lazy"
@@ -849,7 +849,7 @@ function Services() {
    INDUSTRIES — Sidebar list + image slideshow
 ───────────────────────────────────────── */
 const INDUSTRY_IMAGES = [
-  '/assets/data-center.jpg',
+  '/assets/data-center2.jpeg',
   '/assets/gas2.jpg',
   '/assets/mining.jpeg',
   '/assets/drone.jpeg',

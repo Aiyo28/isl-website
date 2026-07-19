@@ -1,7 +1,7 @@
 export default function HeroMedia({ className, style, alt = 'ISL — Integrated Security & Intelligent Monitoring' }) {
   return (
     <img
-      src="/assets/data-center.jpg"
+      src="/assets/data-center2.jpeg"
       alt={alt}
       className={className}
       style={{ objectFit: 'cover', ...style }}

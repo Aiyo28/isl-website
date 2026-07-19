@@ -554,7 +554,7 @@ function About() {
           {/* Right: data center image + compliance badges */}
           <div className="d2-about__right" ref={rightRef}>
             <img
-              src="/assets/data-center.jpg"
+              src="/assets/data-center2.jpeg"
               alt="ISL data center operations"
               className="d2-about__dc-image"
               loading="lazy"

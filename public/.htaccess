@@ -59,11 +59,15 @@
 </IfModule>
 
 # ============================================================
-# SPA Routing — rewrite all non-file routes to index.html
+# SPA Routing + Canonical Domain
 # ============================================================
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Redirect www to non-www (canonical URL)
+  RewriteCond %{HTTP_HOST} ^www\.isl\.kz$ [NC]
+  RewriteRule ^(.*)$ https://isl.kz/$1 [R=301,L]
 
   # If the request is not for an existing file
   RewriteCond %{REQUEST_FILENAME} !-f

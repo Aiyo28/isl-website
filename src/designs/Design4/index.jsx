@@ -152,7 +152,28 @@ function IconMoon() {
   )
 }
 
-function Navbar({ theme, toggleTheme }) {
+// Scroll to a section id; if it isn't on the current page (e.g. a scenario
+// landing page that doesn't render that section), fall back to a full
+// navigation to the home page anchor instead of silently doing nothing.
+function scrollToOrGoHome(id) {
+  const el = document.getElementById(id)
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' })
+  } else {
+    window.location.href = `/#${id}`
+  }
+}
+
+// Logo click: scroll to top on the home page, navigate home from anywhere else.
+function goHomeOrScrollTop() {
+  if (window.location.pathname === '/') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  } else {
+    window.location.href = '/'
+  }
+}
+
+export function Navbar({ theme, toggleTheme }) {
   const { lang, toggle, t } = useLang()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -185,8 +206,7 @@ function Navbar({ theme, toggleTheme }) {
   }, [])
 
   const scrollTo = useCallback((id) => {
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    scrollToOrGoHome(id)
     setMenuOpen(false)
   }, [])
 
@@ -211,7 +231,7 @@ function Navbar({ theme, toggleTheme }) {
           aria-label="ISL — Intellect Solutions Laboratory — Home"
           onClick={(e) => {
             e.preventDefault()
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            goHomeOrScrollTop()
           }}
         >
           <Logo className="d4-nav__logo-img" />
@@ -1114,7 +1134,7 @@ function Clients() {
 /* ─────────────────────────────────────────
    CONTACT — Two-column form
 ───────────────────────────────────────── */
-function Contact() {
+export function Contact() {
   const { t } = useLang()
   const { formData, handleChange, handleSubmit, submitted, sending, error } = useContactForm()
   const containerRef = useRef(null)
@@ -1249,7 +1269,7 @@ function Contact() {
 /* ─────────────────────────────────────────
    FOOTER — Four-column dark
 ───────────────────────────────────────── */
-function Footer() {
+export function Footer() {
   const { t, lang } = useLang()
   const isRu = lang === 'ru'
 
@@ -1291,8 +1311,7 @@ function Footer() {
 
   const scrollTo = (id) => {
     if (!id) return
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    scrollToOrGoHome(id)
   }
 
   return (
@@ -1305,7 +1324,7 @@ function Footer() {
             aria-label="ISL — back to top"
             onClick={(e) => {
               e.preventDefault()
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              goHomeOrScrollTop()
             }}
           >
             <Logo className="d4-footer__logo-img" />

@@ -30,4 +30,29 @@
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://isl.kz/resheniya/videonablyudenie-promyshlennyh-obektov</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://isl.kz/resheniya/videoanalitika-neftegazovyh-obektov</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://isl.kz/resheniya/skud-dlya-predpriyatiya</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://isl.kz/resheniya/zashita-ot-bpla-promyshlennyh-obektov</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://isl.kz/resheniya/bezopasnost-atyrau</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

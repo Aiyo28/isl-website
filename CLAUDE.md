@@ -4,8 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Always Do First
 
-- **Invoke the 'frontend-design' • skill** code, every session, no exceptions.
-  before writing any frontend
+- Use the `/ui-design` skill before writing frontend code.
 
 ## Commands
 
@@ -16,54 +15,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-**Stack**: React 19 + Vite 7 + React Router 7, vanilla CSS (no Tailwind/SCSS/CSS modules).
+**Stack**: React 19 + Vite 7 + React Router 7, vanilla CSS (no Tailwind/SCSS/CSS modules). Deployed on Plesk (isl.kz).
 
-**Multi-design showcase**: The site renders 5 independent design variants of the same ISL corporate website, routed by path:
+**One design** (the 5-variant showcase was removed 2026-10-13). Lead product: structural monitoring (AMS HT, ISL = official dealer of High tech XXI). Security / video analytics is the second line, on its own page.
 
-| Route | Component | Folder                 | Aesthetic                      |
-| ----- | --------- | ---------------------- | ------------------------------ |
-| `/1`  | Design2   | `src/designs/Design2/` | NTechLab dark/cyan tech        |
-| `/2`  | Design3   | `src/designs/Design3/` | McKinsey editorial (light)     |
-| `/3`  | Design4   | `src/designs/Design4/` | Sitronics premium dark         |
-| `/4`  | Design5   | `src/designs/Design5/` | Verkada AI-forward + dashboard |
-| `/5`  | Design6   | `src/designs/Design6/` | Data Terminal monospace        |
+| Route | Component | Content |
+| ----- | --------- | ------- |
+| `/` | `src/site/Home.jsx` | Landing: monitoring, Atyrau incidents, regulation, projects, licences, about |
+| `/bezopasnost` | `src/site/SecurityPage.jsx` | Security & video analytics line |
+| `/resheniya/:slug` | `src/site/ScenarioPage.jsx` | Intent SEO pages, copy in `src/seo/scenarios.js` |
+| `*` (incl. old `/1`–`/5`) | redirect to `/` | |
 
-Each design is a self-contained single-page app in its own folder with `index.jsx` + `style.css`. The root `App.jsx` maps routes to designs. `/` redirects to `/1`.
-
-**CSS scoping convention**: Each design scopes all styles under a root class (`.design2`, `.design3`, etc.) with a unique prefix (`d2-`, `d3-`, `d4-`, `d5-`, `d6-`). This prevents cross-design CSS collisions. When creating a new design, always follow this pattern.
+- `src/site/Layout.jsx` — `SitePage` wrapper: `LangProvider`, header, contact section, footer. Every route renders inside it.
+- `src/site/site.css` — all styles, scoped under `.isl`, classes prefixed `isl-`. Colour tokens are the ISL presentation's (`--isl-cyan #00abe3`, `--isl-navy #0e2a47`, …); `--isl-cyan-ink` is the text-safe cyan. Motion constants (easing, 3 durations, `[data-reveal]` entrance) are documented at the top of the file — reuse them.
+- `src/site/HeroDiagram.jsx` — hero "sensors + loggers + server + control room = site under control" row with a sample signal under thresholds. Its loops (signal scroll, rising readings, ring) are paused while the hero is off screen (`is-live`) and off under reduced motion. Icons: Lucide only (`lucide-react`), mapped by role in `src/site/Icon.jsx` — don't hand-draw icons.
+- `src/site/CertGallery.jsx` — documents carousel + `<dialog>` lightbox; scans in `public/assets/docs/` (`<name>.jpg` 1240px + `-thumb.jpg` 480px, isl.kz watermark), attached to licences via `scans` in `src/content/monitoring.js`.
+- `src/content/monitoring.js` — licences (`LICENSES`) and AMS HT objects (`CASES`), with sourcing notes. Facts here are checked against the High tech XXI documents; don't add numbers the comments say were left out.
 
 ## Shared Infrastructure (`src/shared/`)
 
-All designs import from the same shared modules:
+- **`useLang.jsx`** — `LangProvider` + `useLang()` (RU default, EN toggle). Returns `{ lang, toggle, t }`.
+- **`useDocumentSeo.js`** — per-route title/description/canonical (client-side only, see `docs/specs/SEO.md`).
+- **`useContactForm.js`** — contact form state, sends via EmailJS.
 
-- **`useLang.jsx`** — `LangProvider` + `useLang()` hook for RU/EN toggle. Every design wraps its root in `<LangProvider>`. The hook returns `{ lang, toggle, t }` where `t` is the active translation object.
-- **`translations.js`** — Centralized bilingual content. Keys: `nav`, `hero`, `services` (6), `industries` (4), `caseStudies` (3), `partners`, `metrics`, `about` (with `stats` and `compliance`), `clients` (projects), `contact`, `footer`.
-- **`useScrollReveal.js`** — IntersectionObserver-based fade-in + translateY reveal animation.
-- **`useCounter.js`** — Animated number counter triggered by IntersectionObserver.
-- **`useContactForm.js`** — Form state management (client-side only, no backend).
-- **`Logo.jsx`** — Logo image with text fallback on error.
-- **`HeroMedia.jsx`** — Hero image with gradient fallback.
-
-## Adding a New Design
-
-1. Create `src/designs/DesignN/index.jsx` + `style.css`
-2. Scope all CSS under `.designN` with prefix `dN-`
-3. Export default component wrapping content in `<LangProvider>`
-4. Import shared hooks and use `t` object for all text content
-5. Add route in `App.jsx`
+`src/translations.js` holds all display copy (RU + EN, same shape): `nav`, `home` (landing sections), `security`, `services`/`industries`/`caseStudies` (security line, also used by scenario pages), `contact`, `footer`.
 
 ## Screenshots
 
-Save all Playwright/browser screenshots to `screenshots/` in the project root. Organize by design and section, e.g.:
-- `screenshots/design4-hero-dark.png`
-- `screenshots/design4-about-light.png`
-- `screenshots/design2-full-page.png`
+Save all Playwright/browser screenshots to `screenshots/` in the project root. Name by page and section, e.g. `screenshots/site-home-hero.jpeg`, `screenshots/site-security.jpeg`.
 
 Keep screenshots for reference across sessions. Overwrite outdated ones when re-capturing the same view.
 
 ## Key Conventions
 
 - All text content comes from `translations.js` — never hardcode display text in components
-- Google Fonts loaded via CDN in `index.html` (Inter, Manrope, Space Grotesk, Plus Jakarta Sans, IBM Plex Mono/Sans, JetBrains Mono)
-- Static assets in `public/assets/` (logo.png, data-center.jpg)
+- Google Fonts via CDN in `index.html`: Onest (all text) + JetBrains Mono (kickers, document numbers)
+- Static assets in `public/assets/` (`logo-mark.png` — the clean ISL mark; the old `logo.png` carried the twin company's name «Intelligent Solutions Laboratory» and was removed)
 - ESLint ignores unused vars starting with uppercase or underscore (`varsIgnorePattern: '^[A-Z_]'`)

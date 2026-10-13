@@ -6,31 +6,6 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://isl.kz/1</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://isl.kz/2</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://isl.kz/3</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://isl.kz/4</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://isl.kz/5</loc>
-    <priority>0.8</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>https://isl.kz/resheniya/videonablyudenie-promyshlennyh-obektov</loc>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
@@ -53,6 +28,11 @@
   <url>
     <loc>https://isl.kz/resheniya/bezopasnost-atyrau</loc>
     <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://isl.kz/bezopasnost</loc>
+    <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

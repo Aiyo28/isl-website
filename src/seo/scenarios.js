@@ -70,7 +70,7 @@ export const SCENARIOS = [
       ru: ['Нефть и газ'],
       en: ['Oil & Gas'],
     },
-    caseStudyIndex: 1, // KarazhanbasMunai
+    caseStudyIndex: 0, // KarazhanbasMunai
     ru: {
       title: 'Видеоаналитика для нефтегазовых объектов | ISL',
       h1: 'Видеоаналитика для нефтегазовых объектов',

@@ -17,8 +17,9 @@
   # Permissions policy - disable unused browser features
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
-  # Content Security Policy - allow self, Google Fonts, and inline styles (needed for React)
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'"
+  # Content Security Policy - allow self, Google Fonts, inline styles (needed for React),
+  # and EmailJS for the contact form (src/shared/useContactForm.js)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com"
 </IfModule>
 
 # ============================================================

@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "deps:install-scripts": "node scripts/install-scripts-report.mjs",
+    "deps:gate-probe": "bash scripts/install-gate-probe.sh",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

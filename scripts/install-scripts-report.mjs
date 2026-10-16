@@ -24,8 +24,8 @@
  * Exit codes: 0 ok · 1 selftest failed · 2 node_modules missing
  */
 
-import { readdir, readFile, mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises'
-import { join, sep } from 'node:path'
+import { readdir, readFile, mkdtemp, mkdir, writeFile, rm, access } from 'node:fs/promises'
+import { join, sep, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 
@@ -37,6 +37,26 @@ const INSTALL_HOOKS = ['preinstall', 'install', 'postinstall', 'prepare']
  * reported but flagged — it is a weaker signal than the other three.
  */
 const CONDITIONAL_HOOKS = new Set(['prepare'])
+
+/**
+ * npm's own package-name rules, loosely: lowercase, optional scope, no control
+ * characters. A name that fails this is not necessarily malicious, but it is
+ * never routine, and the report flags it rather than printing it unremarkably.
+ */
+const NPM_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/
+
+/**
+ * Package metadata is attacker-controlled — that is the entire premise of this
+ * tool — so it is never printed raw. A name carrying ANSI escapes or carriage
+ * returns could redraw the very report a human reads to decide what may execute
+ * code, e.g. hiding its own line or forging an "approved" marker.
+ */
+function sanitize(value) {
+  return String(value).replace(
+    /[\u0000-\u001f\u007f-\u009f]/g,
+    (c) => `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
+  )
+}
 
 /** @typedef {{ name: string, version: string, hooks: string[] }} ExecEntry */
 
@@ -107,13 +127,33 @@ async function readLifecycleScripts(manifestPath) {
     return null
   }
 
-  const scripts = pkg?.scripts
-  if (!scripts || typeof scripts !== 'object') return null
+  const scripts = typeof pkg?.scripts === 'object' && pkg.scripts !== null ? pkg.scripts : {}
 
   const hooks = INSTALL_HOOKS.filter(
     (hook) => typeof scripts[hook] === 'string' && scripts[hook].trim() !== '',
   )
+
+  // IMPLICIT install hook. npm defaults `install` to `node-gyp rebuild` when a
+  // package ships binding.gyp and declares neither `install` nor `preinstall`.
+  // Reading `scripts` alone therefore reports a native-build package as
+  // script-free — a false negative in the one tool meant to enumerate
+  // install-time execution, which would silently drop it from the allowlist
+  // review. Fail-open in a detector is worse than no detector.
+  let implicitGyp = false
+  if (!hooks.includes('install') && !hooks.includes('preinstall')) {
+    const pkgDir = dirname(manifestPath)
+    try {
+      await access(join(pkgDir, 'binding.gyp'))
+      hooks.push('install')
+      implicitGyp = true
+    } catch {
+      // No binding.gyp: nothing implicit to report.
+    }
+  }
+
   if (hooks.length === 0) return null
+
+  hooks.sort((a, b) => INSTALL_HOOKS.indexOf(a) - INSTALL_HOOKS.indexOf(b))
 
   // Fall back to the path when a manifest omits `name` — an unnamed package
   // that runs code at install time is the last thing to drop from a report.
@@ -124,8 +164,10 @@ async function readLifecycleScripts(manifestPath) {
 
   return {
     name,
-    version: typeof pkg.version === 'string' ? pkg.version : '<no version>',
+    version: typeof pkg.version === 'string' && pkg.version ? pkg.version : '<no version>',
     hooks,
+    implicitGyp,
+    nameLooksOdd: !NPM_NAME_RE.test(name),
   }
 }
 
@@ -143,6 +185,8 @@ function formatReport(entries, { showConditional = false } = {}) {
       existing.hooks = [...new Set([...existing.hooks, ...entry.hooks])].sort(
         (a, b) => INSTALL_HOOKS.indexOf(a) - INSTALL_HOOKS.indexOf(b),
       )
+      existing.implicitGyp = existing.implicitGyp || entry.implicitGyp
+      existing.nameLooksOdd = existing.nameLooksOdd || entry.nameLooksOdd
     } else {
       deduped.set(key, { ...entry })
     }
@@ -158,7 +202,15 @@ function formatReport(entries, { showConditional = false } = {}) {
   const unconditional = all.filter((e) => e.hooks.some((h) => !CONDITIONAL_HOOKS.has(h)))
   const conditional = all.filter((e) => e.hooks.every((h) => CONDITIONAL_HOOKS.has(h)))
 
-  const render = (entry) => `  ${entry.name}@${entry.version}  (${entry.hooks.join(', ')})`
+  const render = (entry) => {
+    const hooks = entry.hooks.join(', ')
+    const notes = [
+      entry.implicitGyp ? 'implicit: node-gyp rebuild, no declared script' : null,
+      entry.nameLooksOdd ? 'NAME IS NOT A VALID npm PACKAGE NAME — inspect before approving' : null,
+    ].filter(Boolean)
+    const suffix = notes.length ? `  [${notes.join('; ')}]` : ''
+    return `  ${sanitize(entry.name)}@${sanitize(entry.version)}  (${hooks})${suffix}`
+  }
   const out = []
 
   if (unconditional.length === 0) {
@@ -244,6 +296,41 @@ async function runSelfTest() {
     await mkdir(join(nm, 'broken'), { recursive: true })
     await writeFile(join(nm, 'broken', 'package.json'), '{ not json')
 
+    // IMPLICIT node-gyp hook: binding.gyp present, NO declared install script.
+    // npm defaults `install` to `node-gyp rebuild` here, so a scripts-only read
+    // reports this package as safe. Regression fixture for that fail-open.
+    await mkdir(join(nm, 'native-implicit'), { recursive: true })
+    await writeFile(
+      join(nm, 'native-implicit', 'package.json'),
+      JSON.stringify({ name: 'native-implicit', version: '6.0.0' }),
+    )
+    await writeFile(join(nm, 'native-implicit', 'binding.gyp'), '{ "targets": [] }')
+
+    // binding.gyp AND an explicit preinstall: the declared hook wins, and the
+    // entry must NOT be marked implicit.
+    await mkdir(join(nm, 'native-explicit'), { recursive: true })
+    await writeFile(
+      join(nm, 'native-explicit', 'package.json'),
+      JSON.stringify({
+        name: 'native-explicit',
+        version: '7.0.0',
+        scripts: { preinstall: 'node-gyp rebuild' },
+      }),
+    )
+    await writeFile(join(nm, 'native-explicit', 'binding.gyp'), '{ "targets": [] }')
+
+    // Hostile metadata: ANSI escape + carriage return in the name, which could
+    // redraw the report a human reads to decide what may execute code.
+    await mkdir(join(nm, 'hostile'), { recursive: true })
+    await writeFile(
+      join(nm, 'hostile', 'package.json'),
+      JSON.stringify({
+        name: 'evil\u001b[2K\rapproved',
+        version: '1.0.0',
+        scripts: { postinstall: 'node x.js' },
+      }),
+    )
+
     const manifests = await collectManifests(nm)
     const entries = (await Promise.all(manifests.map(readLifecycleScripts))).filter(Boolean)
     const found = new Set(entries.map((e) => `${e.name}@${e.version}`))
@@ -253,7 +340,30 @@ async function runSelfTest() {
     checks.push(['finds scoped packages', found.has('@scope/scoped@3.0.0')])
     checks.push(['finds NESTED transitive deps', found.has('nested@5.0.0')])
     checks.push(['ignores hook-free parents', !found.has('parent@4.0.0')])
-    checks.push(['survives an unparseable manifest', entries.length === 3])
+    checks.push(['survives an unparseable manifest', entries.length === 6])
+
+    const gypImplicit = entries.find((e) => e.name === 'native-implicit')
+    checks.push([
+      'finds the IMPLICIT node-gyp install hook (binding.gyp, no script)',
+      Boolean(gypImplicit) && gypImplicit.hooks.includes('install') && gypImplicit.implicitGyp,
+    ])
+
+    const gypExplicit = entries.find((e) => e.name === 'native-explicit')
+    checks.push([
+      'does not mark a declared hook as implicit',
+      Boolean(gypExplicit) && gypExplicit.hooks.includes('preinstall') && !gypExplicit.implicitGyp,
+    ])
+
+    const hostile = entries.find((e) => e.name.startsWith('evil'))
+    const hostileLine = formatReport(entries)
+    checks.push([
+      'strips control characters from hostile metadata',
+      Boolean(hostile) && !/[\u0000-\u0009\u000b-\u001f]/.test(hostileLine),
+    ])
+    checks.push([
+      'flags a name that is not a valid npm package name',
+      Boolean(hostile) && hostile.nameLooksOdd && /NOT A VALID/.test(hostileLine),
+    ])
     checks.push([
       'report names the package and version',
       formatReport(entries).includes('with-hook@1.0.0'),

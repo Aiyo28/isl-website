@@ -6,6 +6,7 @@
   "scripts": {
     "deps:install-scripts": "node scripts/install-scripts-report.mjs",
     "deps:gate-probe": "bash scripts/install-gate-probe.sh",
+    "verify:clean-install": "bash scripts/verify-clean-install.sh",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
@@ -27,5 +28,14 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "vite": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=22.22.2",
+    "npm": ">=12.0.0"
+  },
+  "packageManager": "npm@12.2.0",
+  "allowScripts": {
+    "esbuild@0.27.3": true,
+    "fsevents": false
   }
 }

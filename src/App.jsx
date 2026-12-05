@@ -23,7 +23,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/bezopasnost" element={<SecurityPage />} />
           {/* Intent-driven SEO pages for the security line — content in
-              src/seo/scenarios.js, see docs/specs/SEO.md. */}
+              src/seo/scenarios.js, see ~/Documents/Developer/knowledge-os/Specs/isl-website/SEO.md. */}
           <Route path="/resheniya/:slug" element={<ScenarioPage />} />
           {/* Old design-showcase routes (/1–/5) and anything unknown → home */}
           <Route path="*" element={<Navigate to="/" replace />} />

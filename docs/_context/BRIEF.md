@@ -10,4 +10,4 @@ React 19 + Vite 7 + React Router 7 site, vanilla CSS (no Tailwind/SCSS/CSS modul
 
 ## SEO work
 
-See `docs/specs/SEO.md` for the intent-driven scenario pages + Yandex/KZ SEO layer spec.
+See `~/Documents/Developer/knowledge-os/Specs/isl-website/SEO.md` for the intent-driven scenario pages + Yandex/KZ SEO layer spec.

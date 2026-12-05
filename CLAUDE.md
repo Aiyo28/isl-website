@@ -35,7 +35,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Shared Infrastructure (`src/shared/`)
 
 - **`useLang.jsx`** — `LangProvider` + `useLang()` (RU default, EN toggle). Returns `{ lang, toggle, t }`.
-- **`useDocumentSeo.js`** — per-route title/description/canonical (client-side only, see `docs/specs/SEO.md`).
+- **`useDocumentSeo.js`** — per-route title/description/canonical (client-side only, see `~/Documents/Developer/knowledge-os/Specs/isl-website/SEO.md`).
 - **`useContactForm.js`** — contact form state, sends via EmailJS.
 
 `src/translations.js` holds all display copy (RU + EN, same shape): `nav`, `home` (landing sections), `security`, `services`/`industries`/`caseStudies` (security line, also used by scenario pages), `contact`, `footer`.

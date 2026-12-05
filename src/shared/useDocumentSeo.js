@@ -37,7 +37,7 @@ function apply(values) {
  * Updates <title>, meta description, canonical, and OG/Twitter tags for the
  * lifetime of the calling component, then restores whatever was there before.
  *
- * This is a client-side-only patch — see docs/specs/SEO.md for the crawler caveat: a
+ * This is a client-side-only patch — see ~/Documents/Developer/knowledge-os/Specs/isl-website/SEO.md for the crawler caveat: a
  * bot that doesn't execute JS still sees the static tags baked into
  * index.html, not these per-route values.
  */
